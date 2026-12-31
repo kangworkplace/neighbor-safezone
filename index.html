@@ -44,7 +44,7 @@ button,input,select{font:inherit;color:inherit}button,select,input[type=number]{
 .ri{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:18px 28px;margin-top:16px}.ri div{border-top:2px solid var(--hot);padding-top:10px}.ri p{line-height:1.9}.p2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:44px;margin-top:26px}@media(max-width:820px){.p2{grid-template-columns:minmax(0,1fr);gap:26px}.cost div{grid-template-columns:84px minmax(0,1fr) 116px}}
 </style>
 <section class="band plan pane" id="plan"><h2>장비와 사람을 한 묶음으로 지원</h2><p class="lead">AED만 놓지 않습니다. 쓸 줄 아는 주민과 먼저 달려갈 이웃을 같은 마을에 함께 만듭니다.</p>
-<div class="p2"><div><details id="fd" style="margin:0"><summary>마을 수와 단가 바꾸기</summary><div class="f" id="f"></div></details><p class="note" style="margin-top:14px">단가는 계산 방식을 보여주는 예시이며 실제 견적이 아닙니다.</p></div><div><p id="who"></p><p class="tot" id="tot"></p><div class="cost" id="cost"></div></div></div><h3 style="margin-top:26px;font-size:22px">먼저 확인할 마을 후보</h3><p class="lead" id="ppl"></p><div class="ri" id="ri"></div><p class="note" style="margin-top:14px">65세 이상 주민이 많은 리부터 골랐습니다. 마을별 경로당과 AED 상태를 현장에서 확인한 뒤 최종 대상을 정합니다.</p><a class="next" href="#check">지원 후 목표 보기</a></section>
+<div class="p2"><div><details id="fd" style="margin:0"><summary>마을 수와 단가 바꾸기</summary><div class="f" id="f"></div></details><p class="note" style="margin-top:14px">교육비는 대한적십자사 강습비(1인 4만 원) 10명분, AED는 지자체 설치 사례를 참고한 계획값입니다. 실제 견적은 아닙니다.</p></div><div><p id="who"></p><p class="tot" id="tot"></p><div class="cost" id="cost"></div></div></div><h3 style="margin-top:26px;font-size:22px">먼저 확인할 마을 후보</h3><p class="lead" id="ppl"></p><div class="ri" id="ri"></div><p class="note" style="margin-top:14px">65세 이상 주민이 많은 리부터 골랐습니다. 마을별 경로당과 AED 상태를 현장에서 확인한 뒤 최종 대상을 정합니다.</p><a class="next" href="#check">지원 후 목표 보기</a></section>
 
 <style>
 table{width:100%;border-collapse:collapse;margin-top:22px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:12px 10px 12px 0;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--mut);font-weight:500}td:nth-child(3){font-weight:700;color:var(--hot);font-size:19px}@media(max-width:600px){table{font-size:14px}}
@@ -71,7 +71,7 @@ const $=i=>document.getElementById(i),T=D.towns,by=n=>T.find(t=>t.n===n),won=v=>
 for(const t of T)t.v=t.a.filter(a=>a[2]===2).length;
 const both=t=>t.arr>=12&&t.tr>30;
 const W=[['arr','구급차 도착 시간','#0b6e8f'],['tr','병원 이송 시간','#e0661a'],['v','마을 공간 AED 부족','#c1121f'],['e','65세 이상 인구','#6a4c93']];
-const F=[['vil','읍면마다 지원할 마을 수',4,1,30],['aed','AED 1대 (원)',2000000,0,1e7],['edu','마을별 교육 횟수',2,0,12],['eduw','교육 1회 비용 (원)',300000,0,1e7],['man','마을별 대응자 수',5,0,30],['manw','대응자 1명 연 활동비 (원)',240000,0,1e7]];
+const F=[['vil','읍면마다 지원할 마을 수',4,1,30],['aed','AED 1대 (원)',2000000,0,1e7],['edu','마을별 교육 횟수',2,0,12],['eduw','교육 1회 비용 (원)',400000,0,1e7],['man','마을별 대응자 수',5,0,30],['manw','대응자 1명 연 활동비 (원)',240000,0,1e7]];
 let S={w:[30,30,20,20],pick:T.filter(both).map(t=>t.n),cur:'성산읍',card:'성산읍',f:Object.fromEntries(F.map(f=>[f[0],f[2]]))};
 const rng=k=>{const v=T.map(t=>t[k]);return[Math.min(...v),Math.max(...v)]};
 const norm=(t,k)=>{const[a,b]=rng(k),x=(t[k]-a)/(b-a);return k==='v'?1-x:x};
